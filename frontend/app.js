@@ -5,8 +5,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const fmt = (v, d = 0) => v == null || isNaN(v) ? "–" : Number(v).toLocaleString("tr-TR", { maximumFractionDigits: d, minimumFractionDigits: d });
 const num = id => { const v = $(id).value; return v === "" ? null : Number(v); };
 
-const API_BASE = "";
-const apiUrl = u => (u.startsWith("http") ? u : `${API_BASE}${u}`);
+const apiUrl = u => u;   // aynı kökenli (relative) istekler: yerelde de barındırılan sitede de çalışır
 
 const TXT = {
   tr: { parcel: "Seçili parsel", click_hint: "Haritada bir noktaya tıklayın: konum ve tahmin otomatik gelir.", area: "Alan (m²)", zoning: "İmar", emsal: "Emsal (KAKS)", gabari: "Gabari (kat)", tapu: "Tapu", asking: "İstenen fiyat (TL)",

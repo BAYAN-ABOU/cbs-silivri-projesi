@@ -10,7 +10,7 @@
 | **Barındırılan uygulama** | _(yayın sonrası eklenecek)_ |
 | **Zenodo DOI** | _(gerçek DOI alındıktan sonra rozet eklenecek)_ |
 
-> ⚠ **Durum:** Yazılım hazır ve sentetik test verisiyle doğrulandı; **gerçek ilan verisi ve gerçek GEE/OSM katmanları henüz yüklenmedi**, dolayısıyla bu depoda gerçek model/harita sonucu yoktur. Bkz. `docs/requirement_checklist.md`.
+> ⚠ **Durum (17 Aralık 2026):** Boru hattı ilk veri seti (375 geçerli kayıt) ve gerçek GEE/OSM katmanlarıyla çalıştırıldı; model v001 eğitildi. **Mevcut model zayıftır** (mekânsal CV R² ≈ 0,03; bkz. `models/v001/model_comparison.csv`). Nedenler ve sınırlılıklar: `docs/data_limitations.md`. Bu sonuçlar karar desteği için güvenilir tahmin olarak SUNULMAMALIDIR.
 
 ## Proje açıklaması
 Silivri ilçesindeki "Satılık Arsa" ilanlarının birim fiyatını (TL/m²) CBS (OpenStreetMap, Sentinel-2/VIIRS/SRTM/WorldCover türevi öznitelikler) ve makine öğrenmesi (Random Forest, XGBoost, LightGBM) ile modelleyen, sonuçları etkileşimli bir web CBS uygulamasında sunan karar destek sistemidir. Değerlendirme **iç içe mekânsal blok çapraz doğrulama** ile yapılır; en iyi model SHAP ile açıklanır; Global Moran's I ve LISA ile mekânsal özilişki test edilir.
