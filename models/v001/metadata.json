@@ -1,0 +1,121 @@
+{
+  "version": "v001",
+  "trained_at": "2026-12-17T12:02:46+00:00",
+  "best_model": "LightGBM",
+  "best_params": {
+    "n_estimators": 200,
+    "learning_rate": 0.02,
+    "num_leaves": 7,
+    "min_child_samples": 5,
+    "subsample": 0.7,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 0
+  },
+  "n_train": 375,
+  "n_spatial_groups": 23,
+  "cv_note": "",
+  "cv": {
+    "scheme": "iç içe mekânsal blok CV (dış 5 kat, iç 3 kat), blok=3000 m, yakınlık birleştirme=30 m",
+    "min_train_test_distance_m": 648.896986758301,
+    "n_iter_per_model": 10
+  },
+  "metrics_best": {
+    "r2": 0.02630401342839328,
+    "rmse_tl_m2": 12830.744502483718,
+    "mae_tl_m2": 5206.473208235784,
+    "r2_log": 0.24341107149640018,
+    "mape_pct": 425.5289350923437,
+    "r2_fold_mean": -0.1168933475045975,
+    "r2_fold_sd": 0.2328596645567235
+  },
+  "metrics_all": [
+    {
+      "model": "Baseline (medyan)",
+      "r2": -0.10231005716001884,
+      "rmse_tl_m2": 13651.867104463801,
+      "mae_tl_m2": 5756.782916502647,
+      "r2_log": -0.05822225474696929,
+      "mape_pct": 891.414263894612,
+      "r2_fold_mean": -0.1661678553883224,
+      "r2_fold_sd": 0.16461520673201796
+    },
+    {
+      "model": "RandomForest",
+      "r2": 0.01008518505562983,
+      "rmse_tl_m2": 12937.163862982814,
+      "mae_tl_m2": 5551.178912995075,
+      "r2_log": 0.17034536454311355,
+      "mape_pct": 493.07734661076637,
+      "r2_fold_mean": -0.07188959425373713,
+      "r2_fold_sd": 0.09987079227633745
+    },
+    {
+      "model": "XGBoost",
+      "r2": 0.00473185527299369,
+      "rmse_tl_m2": 12972.097941563241,
+      "mae_tl_m2": 5442.254902866948,
+      "r2_log": 0.20383256804366678,
+      "mape_pct": 499.81572814495,
+      "r2_fold_mean": -0.07353033959930451,
+      "r2_fold_sd": 0.09475077268801117
+    },
+    {
+      "model": "LightGBM",
+      "r2": 0.02630401342839328,
+      "rmse_tl_m2": 12830.744502483718,
+      "mae_tl_m2": 5206.473208235784,
+      "r2_log": 0.24341107149640018,
+      "mape_pct": 425.5289350923437,
+      "r2_fold_mean": -0.1168933475045975,
+      "r2_fold_sd": 0.2328596645567235
+    }
+  ],
+  "residual_ratio_q10_q90": [
+    0.3537148536660816,
+    3.264242681447994
+  ],
+  "n_features": 19,
+  "features": [
+    "area_m2",
+    "ndvi_mean",
+    "ndbi_mean",
+    "mndwi_mean",
+    "ntl_mean",
+    "elev_m",
+    "slope_deg",
+    "builtup_pct",
+    "ndbi_change",
+    "dist_center_m",
+    "dist_road_m",
+    "dist_transit_m",
+    "dist_school_m",
+    "dist_hospital_m",
+    "dist_park_m",
+    "dist_coast_m",
+    "imar",
+    "tapu",
+    "lc_mode"
+  ],
+  "target_range": [
+    1.2538461538461538,
+    184859.15492957743
+  ],
+  "software": {
+    "python": "3.14.0",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0"
+  },
+  "train_seconds": 302.1,
+  "note": "cli",
+  "moran": {
+    "I": 0.42869640282212046,
+    "expected_I": -0.00267379679144385,
+    "z_sim": 18.035702635991136,
+    "p_sim": 0.001,
+    "z_norm": 18.008235643527673,
+    "p_norm": 1.678953155857815e-72,
+    "significant": true,
+    "yorum_tr": "Anlamlı pozitif mekânsal özilişki (benzer değerler kümeleniyor)."
+  }
+}

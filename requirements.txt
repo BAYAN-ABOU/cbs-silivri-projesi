@@ -1,0 +1,24 @@
+# Çalışma zamanı (web uygulaması + eğitim). Sürümler geliştirmede test edilmiştir.
+fastapi==0.168.0
+uvicorn==0.57.0
+python-multipart==0.0.34
+pydantic==2.14.4
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+shap==0.54.1
+geopandas==1.2.1
+shapely==2.2.0
+pyproj==3.8.0
+rasterio==1.5.2
+pyogrio==0.13.0
+esda==2.10.0
+libpysal==4.15.1
+matplotlib==3.11.2
+pillow>=11.0
+openpyxl==3.1.5
+joblib==1.6.0
+PyYAML==6.0.3

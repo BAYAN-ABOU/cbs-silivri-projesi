@@ -1,0 +1,28 @@
+{
+  "downloaded_utc": "2026-12-17T09:20:25+00:00",
+  "osmnx": "2.2.0",
+  "layers": {
+    "parks": {
+      "n": 241,
+      "tags": {
+        "leisure": [
+          "park",
+          "garden"
+        ]
+      }
+    },
+    "coast": {
+      "n": 31,
+      "tags": {
+        "natural": "coastline"
+      }
+    }
+  },
+  "boundary_osm": {
+    "display_name": "Silivri, Istanbul, Marmara Region, Turkey",
+    "osm_id": "1275379",
+    "class": "boundary",
+    "type": "administrative"
+  },
+  "center": "OSM place düğümü 'Silivri'"
+}

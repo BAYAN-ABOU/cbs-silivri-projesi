@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+# --- GİZLİ / yayımlanmayacak veri (profesör kuralı: ham ilan, URL, İlan No GitHub/Zenodo'da olmaz) ---
+data/private/
+data/raw/
+data/uploads/
+data/derived/
+# kimlik bilgileri
+.env
+*.key
+credentials*.json
+.config/earthengine/
+# geçici çıktılar
+outputs/grid/*/grid_arrays.npz
+*.log

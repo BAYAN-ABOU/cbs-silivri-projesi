@@ -1,0 +1,59 @@
+# Silivri (İstanbul) arsa değerleme sistemi – merkezi yapılandırma
+study_area:
+  name: Silivri
+  province: İstanbul
+  country: Türkiye
+  boundary_file: boundary/silivri_boundary.gpkg   # data/ altında; resmi/OSM ilçe sınırı (scripts/01_fetch_osm.py üretir)
+  sanity_bbox: [27.95, 40.95, 28.65, 41.35]       # lon_min, lat_min, lon_max, lat_max (sınır dosyası yoksa kaba kontrol)
+  boundary_tolerance_m: 300
+
+crs:
+  geographic: EPSG:4326
+  projected: EPSG:32635    # UTM 35N (İstanbul/Silivri için 24-30°D dilimi)
+
+data:
+  min_listings_target: 300
+  min_rows_to_train: 50
+
+features:
+  raster_buffer_m: 250
+  rasters:
+    - {name: ndvi,        file: layers/ndvi.tif,        kind: continuous,  features: [ndvi_mean],   unit: "indeks (-1..1)", resolution_m: 30, source: "Sentinel-2 SR Harmonized (COPERNICUS/S2_SR_HARMONIZED), GEE", method: "Bulut maskeli medyan kompozit; (B8-B4)/(B8+B4); 250 m tampon ortalaması"}
+    - {name: ndbi,        file: layers/ndbi.tif,        kind: continuous,  features: [ndbi_mean],   unit: "indeks (-1..1)", resolution_m: 30, source: "Sentinel-2 SR Harmonized, GEE", method: "(B11-B8)/(B11+B8); 250 m tampon ortalaması"}
+    - {name: mndwi,       file: layers/mndwi.tif,       kind: continuous,  features: [mndwi_mean],  unit: "indeks (-1..1)", resolution_m: 30, source: "Sentinel-2 SR Harmonized, GEE", method: "(B3-B11)/(B3+B11); 250 m tampon ortalaması"}
+    - {name: ntl,         file: layers/ntl.tif,         kind: continuous,  features: [ntl_mean],    unit: "nW/cm²/sr", resolution_m: 463, source: "NOAA VIIRS DNB aylık (NOAA/VIIRS/DNB/MONTHLY_V1/VCMCFG), GEE", method: "Dönem medyanı avg_rad; 30 m'ye yeniden örneklendi; 250 m tampon ortalaması"}
+    - {name: dem,         file: layers/dem.tif,         kind: continuous,  features: [elev_m],      unit: "m", resolution_m: 30, source: "SRTM GL1 (USGS/SRTMGL1_003), GEE", method: "250 m tampon ortalaması"}
+    - {name: slope,       file: layers/slope.tif,       kind: continuous,  features: [slope_deg],   unit: "derece", resolution_m: 30, source: "SRTM GL1 → ee.Terrain.slope, GEE", method: "250 m tampon ortalaması"}
+    - {name: landcover,   file: layers/landcover.tif,   kind: categorical, features: [lc_mode, builtup_pct], unit: "sınıf kodu / %", resolution_m: 10, source: "ESA WorldCover v200 (ESA/WorldCover/v200), GEE", method: "Tampon içi çoğunluk sınıfı; sınıf 50 (yapılaşmış) oranı × 100"}
+    - {name: ndbi_change, file: layers/ndbi_change.tif, kind: continuous,  features: [ndbi_change], unit: "indeks farkı", resolution_m: 30, source: "Sentinel-2 SR Harmonized (iki yıl karşılaştırması), GEE", method: "NDBI(son yıl) - NDBI(başlangıç yılı); yapılaşma değişimi vekili; 250 m tampon ortalaması"}
+  vectors:
+    - {name: center,   file: layers/center.gpkg,    feature: dist_center_m,   geom: point,   source: "OpenStreetMap (place=town/city, Silivri)"}
+    - {name: roads,    file: layers/roads.gpkg,     feature: dist_road_m,     geom: line,    source: "OpenStreetMap highway=motorway|trunk|primary|secondary (+_link)"}
+    - {name: transit,  file: layers/transit.gpkg,   feature: dist_transit_m,  geom: point,   source: "OpenStreetMap highway=bus_stop, public_transport=platform|station, railway=station"}
+    - {name: metro,    file: layers/metro.gpkg,     feature: dist_metro_m,    geom: point,   source: "OpenStreetMap railway=station + station=subway|light_rail (bölge tamponu içinde)"}
+    - {name: schools,  file: layers/schools.gpkg,   feature: dist_school_m,   geom: any,     source: "OpenStreetMap amenity=school"}
+    - {name: hospitals,file: layers/hospitals.gpkg, feature: dist_hospital_m, geom: any,     source: "OpenStreetMap amenity=hospital|clinic"}
+    - {name: parks,    file: layers/parks.gpkg,     feature: dist_park_m,     geom: polygon, source: "OpenStreetMap leisure=park|garden"}
+    - {name: coast,    file: layers/coast.gpkg,     feature: dist_coast_m,    geom: line,    source: "OpenStreetMap natural=coastline"}
+
+modeling:
+  seed: 42
+  target: unit_tl_m2
+  target_transform: log1p
+  cv_splits: 5
+  inner_cv_splits: 3
+  n_iter: 10               # model başına denenen hiperparametre kombinasyonu
+  spatial_block_m: 3000    # mekânsal blok çapraz doğrulama blok boyutu
+  duplicate_radius_m: 30   # bu mesafedeki noktalar aynı grupta (sızıntı önleme)
+  coverage_radius_m: 3000  # en yakın eğitim noktasına en fazla uzaklık (güvenilirlik)
+  max_out_of_range_features: 2
+  moran_k: 8
+  moran_permutations: 999
+
+grid:
+  cell_m: 30
+  n_classes: 5
+  heat_max_points: 12000
+
+comparison:
+  tolerance: 0.15          # ±%15 kuralı

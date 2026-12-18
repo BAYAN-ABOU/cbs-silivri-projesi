@@ -1,0 +1,4 @@
+# Yalnızca VERİ HAZIRLAMA (internet/hesap gerekir); uygulama çalışırken gerekmez.
+-r requirements.txt
+osmnx
+earthengine-api

@@ -1,0 +1,36 @@
+{
+  "n": 375,
+  "weights": "KNN k=8, satır-standartlaştırılmış",
+  "permutations": 999,
+  "alpha": 0.05,
+  "variables": {
+    "unit_tl_m2": {
+      "I": 0.19816983260411267,
+      "expected_I": -0.00267379679144385,
+      "z_sim": 9.112602480191617,
+      "p_sim": 0.001,
+      "z_norm": 8.384537014602788,
+      "p_norm": 5.092579469392297e-17,
+      "significant": true,
+      "yorum_tr": "Anlamlı pozitif mekânsal özilişki (benzer değerler kümeleniyor)."
+    },
+    "log_unit_tl_m2": {
+      "I": 0.42869640282212046,
+      "expected_I": -0.00267379679144385,
+      "z_sim": 18.035702635991136,
+      "p_sim": 0.001,
+      "z_norm": 18.008235643527673,
+      "p_norm": 1.678953155857815e-72,
+      "significant": true,
+      "yorum_tr": "Anlamlı pozitif mekânsal özilişki (benzer değerler kümeleniyor)."
+    }
+  },
+  "lisa_counts": {
+    "Anlamsız": 213,
+    "HH (Yüksek-Yüksek)": 81,
+    "LH (Düşük-Yüksek)": 6,
+    "LL (Düşük-Düşük)": 64,
+    "HL (Yüksek-Düşük)": 11
+  },
+  "note": "p değerleri koşullu permütasyon (p_sim) ile; birden çok test düzeltmesi uygulanmamıştır."
+}

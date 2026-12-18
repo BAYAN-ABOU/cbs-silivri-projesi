@@ -1,0 +1,32 @@
+{
+  "version": "v001",
+  "created": "2026-12-17T12:08:43+00:00",
+  "cell_m": 30.0,
+  "n_cells": 955411,
+  "n_reliable": 536032,
+  "median_tl_m2": 2355.5185546875,
+  "breaks_tl_m2": [
+    2010.8037109375,
+    2232.834228515625,
+    2497.9912109375,
+    3979.569580078125
+  ],
+  "min_tl_m2": 1331.277587890625,
+  "max_tl_m2": 18923.779296875,
+  "reference_parcel": {
+    "area_m2": 750.0,
+    "emsal": 0.15,
+    "gabari": 6.5,
+    "imar": "tarim",
+    "tapu": "mustakil"
+  },
+  "x0": 581520.0,
+  "ytop": 4579770.0,
+  "shape": [
+    1233,
+    1190
+  ],
+  "crs": "EPSG:32635",
+  "assumption_tr": "Izgara tahmini, her hücre için 'referans parsel' varsayar (alan/imar/emsal/gabari/tapu eğitim verisi medyan/modu). Gerçek parselin özellikleri farklıysa değer değişir.",
+  "reliability_rule_tr": "Güvenilir: en yakın eğitim noktasına ≤ 3000 m, aşırı-aralık öznitelik ≤ 2 ve eksik öznitelik yok."
+}

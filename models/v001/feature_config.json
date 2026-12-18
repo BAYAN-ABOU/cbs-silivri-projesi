@@ -1,0 +1,139 @@
+{
+  "numeric": [
+    "area_m2",
+    "ndvi_mean",
+    "ndbi_mean",
+    "mndwi_mean",
+    "ntl_mean",
+    "elev_m",
+    "slope_deg",
+    "builtup_pct",
+    "ndbi_change",
+    "dist_center_m",
+    "dist_road_m",
+    "dist_transit_m",
+    "dist_school_m",
+    "dist_hospital_m",
+    "dist_park_m",
+    "dist_coast_m"
+  ],
+  "categorical": [
+    "imar",
+    "tapu",
+    "lc_mode"
+  ],
+  "spatial_features": [
+    "ndvi_mean",
+    "ndbi_mean",
+    "mndwi_mean",
+    "ntl_mean",
+    "elev_m",
+    "slope_deg",
+    "lc_mode",
+    "builtup_pct",
+    "ndbi_change",
+    "dist_center_m",
+    "dist_road_m",
+    "dist_transit_m",
+    "dist_school_m",
+    "dist_hospital_m",
+    "dist_park_m",
+    "dist_coast_m"
+  ],
+  "reference_parcel": {
+    "area_m2": 750.0,
+    "emsal": 0.15,
+    "gabari": 6.5,
+    "imar": "tarim",
+    "tapu": "mustakil"
+  },
+  "feature_ranges_p1_p99": {
+    "area_m2": [
+      139.48,
+      32290.87999999992
+    ],
+    "ndvi_mean": [
+      -0.0061860606,
+      0.8008374
+    ],
+    "ndbi_mean": [
+      -0.2336142,
+      0.103821106
+    ],
+    "mndwi_mean": [
+      -0.59101033,
+      -0.030206548
+    ],
+    "ntl_mean": [
+      0.72131974,
+      70.07105579999975
+    ],
+    "elev_m": [
+      0.0,
+      220.9878161999998
+    ],
+    "slope_deg": [
+      1.7178285,
+      10.369948
+    ],
+    "builtup_pct": [
+      0.0,
+      73.93574599999984
+    ],
+    "ndbi_change": [
+      -0.17123355,
+      0.10258727
+    ],
+    "dist_center_m": [
+      723.9207116000001,
+      22792.613
+    ],
+    "dist_road_m": [
+      11.126145,
+      5710.604
+    ],
+    "dist_transit_m": [
+      288.3414686,
+      5553.978
+    ],
+    "dist_school_m": [
+      140.54698,
+      8736.723
+    ],
+    "dist_hospital_m": [
+      338.782193,
+      10987.0205
+    ],
+    "dist_park_m": [
+      249.52930820000003,
+      9002.458
+    ],
+    "dist_coast_m": [
+      6.5277286,
+      22237.016
+    ]
+  },
+  "target": "unit_tl_m2",
+  "target_transform": "log1p",
+  "categories": {
+    "imar": [
+      "bilinmiyor",
+      "diger",
+      "konut",
+      "sanayi",
+      "tarim"
+    ],
+    "tapu": [
+      "bilinmiyor",
+      "hisseli",
+      "mustakil"
+    ],
+    "lc_mode": [
+      "10",
+      "30",
+      "40",
+      "50",
+      "80"
+    ]
+  }
+}

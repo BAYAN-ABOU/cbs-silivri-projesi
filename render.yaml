@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: silivri-arsa-degerleme
+    runtime: docker
+    plan: standard        # 30 m ızgara için ≥1-2 GB bellek önerilir; ücretsiz planda GRID_CELL_M=100 kullanın
+    envVars:
+      - key: GRID_CELL_M
+        value: "30"

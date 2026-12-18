@@ -1,0 +1,26 @@
+{
+  "title": "Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi",
+  "university": "Karabük Üniversitesi",
+  "department": "Bilgisayar Mühendisliği",
+  "course_code": "BSM419",
+  "course_name": "Coğrafi Bilgi Sistemleri",
+  "study_area": "Silivri, İstanbul",
+  "supervisor": "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab",
+  "members": [
+    {
+      "name": "Bayan Abou Takieh",
+      "student_no": "2210205556"
+    },
+    {
+      "name": "Sara almemar",
+      "student_no": "2210205522"
+    },
+    {
+      "name": "Aıcha sabsabı",
+      "student_no": "2010205630"
+    }
+  ],
+  "github_url": "",
+  "zenodo_doi": "",
+  "hosted_url": ""
+}

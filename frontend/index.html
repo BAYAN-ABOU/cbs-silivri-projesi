@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silivri Arsa Değerleme – CBS Karar Destek Sistemi</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 id="h-title"></h1>
+    <div class="sub" id="h-course"></div>
+    <div class="sub strong" id="h-people"></div>
+  </div>
+  <div class="right"><button id="lang" class="btn small">EN</button></div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<main>
+  <aside id="panel">
+    <section class="card" id="parcel-card">
+      <h3 data-i="parcel">Seçili parsel</h3>
+      <p class="hint" data-i="click_hint">Haritada bir noktaya tıklayın: konum ve tahmin otomatik gelir.</p>
+      <div class="grid2">
+        <label>Lat<input id="p-lat" type="number" step="any"></label>
+        <label>Lon<input id="p-lon" type="number" step="any"></label>
+        <label><span data-i="area">Alan (m²)</span><input id="p-area" type="number" min="1" step="any"></label>
+        <label><span data-i="zoning">İmar</span><select id="p-imar"></select></label>
+        <label><span data-i="emsal">Emsal (KAKS)</span><input id="p-emsal" type="number" min="0" max="10" step="0.05"></label>
+        <label><span data-i="gabari">Gabari (kat)</span><input id="p-gabari" type="number" min="0" step="1"></label>
+        <label><span data-i="tapu">Tapu</span><select id="p-tapu"></select></label>
+        <label><span data-i="asking">İstenen fiyat (TL)</span><input id="p-ask" type="number" min="0" step="1000"></label>
+      </div>
+      <div class="row"><button id="btn-predict" class="btn primary" data-i="predict">Tahmin et</button>
+        <button id="btn-compare" class="btn" data-i="compare">Fiyatı karşılaştır</button></div>
+      <div id="result" class="result"></div>
+    </section>
+    <nav class="tabs" id="tabs">
+      <button data-tab="map" class="on" data-i="t_map">Harita & Filtre</button>
+      <button data-tab="rec" data-i="t_rec">Öneriler</button>
+      <button data-tab="scn" data-i="t_scn">Senaryo</button>
+      <button data-tab="data" data-i="t_data">Veri & Model</button>
+    </nav>
+    <section class="tab on" id="tab-map">
+      <h4 data-i="layers">Katmanlar</h4>
+      <div class="radios" id="mode-radios">
+        <label><input type="radio" name="mode" value="none" checked><span data-i="m_none">Yok</span></label>
+        <label><input type="radio" name="mode" value="value"><span data-i="m_value">Tahmin (TL/m²)</span></label>
+        <label><input type="radio" name="mode" value="heat"><span data-i="m_heat">Isı haritası</span></label>
+        <label><input type="radio" name="mode" value="index"><span data-i="m_index">Fiyat endeksi</span></label>
+        <label><input type="radio" name="mode" value="class"><span data-i="m_class">Değer sınıfı</span></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="c-listings" checked><span data-i="c_listings">İlan noktaları</span></label>
+      <label class="chk"><input type="checkbox" id="c-unrel" checked><span data-i="c_unrel">Güvenilmez hücreleri (gri) göster</span></label>
+      <label class="chk"><input type="checkbox" id="c-base" checked><span data-i="c_base">Çevrimiçi altlık harita (isteğe bağlı)</span></label>
+      <h4 data-i="filters">Filtreler</h4>
+      <div class="grid2">
+        <label><span data-i="bmin">Bütçe min (TL)</span><input id="f-bmin" type="number" min="0"></label>
+        <label><span data-i="bmax">Bütçe maks (TL)</span><input id="f-bmax" type="number" min="0"></label>
+        <label><span data-i="amin">Alan min (m²)</span><input id="f-amin" type="number" min="0"></label>
+        <label><span data-i="amax">Alan maks (m²)</span><input id="f-amax" type="number" min="0"></label>
+      </div>
+      <div id="f-imar" class="chips"></div>
+      <div id="f-class" class="chips"></div>
+      <div class="row"><button id="f-apply" class="btn primary" data-i="apply">Uygula</button><button id="f-reset" class="btn" data-i="reset">Sıfırla</button></div>
+      <div id="f-count" class="hint"></div>
+    </section>
+    <section class="tab" id="tab-rec">
+      <p class="hint" data-i="rec_hint">Filtrelerinize uyan ilanlar, modelin CV dışı tahminine göre en uygun fiyatlıdan başlayarak sıralanır.</p>
+      <button id="btn-rec" class="btn primary" data-i="rec_go">En uygun değerli ilanları göster</button>
+      <div id="rec-list" class="list"></div>
+    </section>
+    <section class="tab" id="tab-scn">
+      <p class="hint" data-i="scn_hint">Seçili parsel için model tabanlı senaryo. Sonuçlar nedensel etki garantisi vermez.</p>
+      <label><span data-i="scn_emsal">Yeni emsal</span><input id="s-emsal" type="number" min="0" max="10" step="0.05"></label>
+      <div class="row"><button id="s-park" class="btn" data-i="add_park">+ Park (haritada seç)</button><button id="s-metro" class="btn" data-i="add_metro">+ Metro (haritada seç)</button></div>
+      <div id="s-list" class="hint"></div>
+      <div class="row"><button id="s-run" class="btn primary" data-i="run_scn">Senaryoyu çalıştır</button><button id="s-area" class="btn" data-i="run_area">Çevredeki ilanlara etkisi</button><button id="s-clear" class="btn" data-i="reset">Sıfırla</button></div>
+      <div id="s-result" class="result"></div>
+    </section>
+    <section class="tab" id="tab-data">
+      <h4 data-i="model">Model</h4><div id="m-info" class="small"></div>
+      <h4 data-i="figs">Analiz şekilleri</h4>
+      <select id="fig-sel"></select><img id="fig-img" class="fig" alt="">
+      <div id="moran" class="small"></div>
+      <h4 data-i="versions">Model sürümleri</h4><div id="versions" class="small"></div>
+      <h4 data-i="upload">Veri yükle (CSV / XLSX / GeoJSON)</h4>
+      <div class="row"><a class="btn small" href="/api/template/csv" download>CSV</a><a class="btn small" href="/api/template/xlsx" download>XLSX</a><a class="btn small" href="/api/template/geojson" download>GeoJSON</a><span class="hint" data-i="templates">şablonlar</span></div>
+      <input type="file" id="u-file" accept=".csv,.xlsx,.geojson,.json">
+      <div id="u-report" class="small"></div>
+      <button id="u-retrain" class="btn primary" hidden data-i="retrain">Yüklenen veriyle yeniden eğit</button>
+      <div id="u-progress" class="progress" hidden><div></div><span></span></div>
+      <div id="u-result" class="small"></div>
+      <h4 data-i="downloads">İndirmeler</h4>
+      <div class="row wrap">
+        <a class="btn small" href="/api/download/listings_predictions.csv" data-i="d_pred">Tahmin tablosu (CSV)</a>
+        <a class="btn small" href="/api/download/listings.geojson" data-i="d_geo">İlanlar (GeoJSON)</a>
+        <a class="btn small" href="/api/download/grid_rasters.zip" data-i="d_ras">Harita rasterları (ZIP)</a>
+        <a class="btn small" href="/api/download/grid.csv.gz" data-i="d_grid">Izgara tahminleri (CSV.GZ)</a>
+        <a class="btn small" href="/api/download/model_report.json" data-i="d_rep">Model raporu (JSON)</a>
+        <button id="d-val" class="btn small" data-i="d_val">Değerleme sonucu (CSV)</button>
+      </div>
+    </section>
+  </aside>
+  <div id="map"></div>
+</main>
+<footer class="foot">
+  <div id="f-title" class="strong"></div>
+  <div id="f-people"></div>
+  <div id="f-disc" class="disc"></div>
+</footer>
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/leaflet-heat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
