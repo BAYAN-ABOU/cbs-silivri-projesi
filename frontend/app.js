@@ -5,7 +5,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const fmt = (v, d = 0) => v == null || isNaN(v) ? "–" : Number(v).toLocaleString("tr-TR", { maximumFractionDigits: d, minimumFractionDigits: d });
 const num = id => { const v = $(id).value; return v === "" ? null : Number(v); };
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "";
 const apiUrl = u => (u.startsWith("http") ? u : `${API_BASE}${u}`);
 
 const TXT = {
