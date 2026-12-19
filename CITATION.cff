@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Bu yazılımı kullanırsanız lütfen aşağıdaki gibi atıf yapın."
+title: "Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi"
+authors:
+  - family-names: "Takieh"
+    given-names: "Bayan Abou"
+  - family-names: "almemar"
+    given-names: "Sara"
+  - family-names: "sabsabı"
+    given-names: "Aıcha"
+abstract: "Silivri (İstanbul) için CBS ve makine öğrenmesi tabanlı arsa değerleme karar destek sistemi. Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab."
+repository-code: "https://github.com/BAYAN-ABOU/cbs-silivri-projesi"
+license: MIT

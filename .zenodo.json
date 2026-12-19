@@ -1,0 +1,31 @@
+{
+  "title": "Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Bayan Abou Takieh"
+    },
+    {
+      "name": "Sara almemar"
+    },
+    {
+      "name": "Aıcha sabsabı"
+    }
+  ],
+  "description": "Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi – Silivri, İstanbul. Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab. Karabük Üniversitesi, Bilgisayar Mühendisliği, BSM419 Coğrafi Bilgi Sistemleri.",
+  "keywords": [
+    "GIS",
+    "land valuation",
+    "machine learning",
+    "Silivri",
+    "SHAP"
+  ],
+  "contributors": [
+    {
+      "name": "Abujayyab, Sohaib K. M.",
+      "type": "Supervisor"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
