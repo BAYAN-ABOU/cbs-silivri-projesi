@@ -15,10 +15,8 @@ data/derived/
 credentials*.json
 .config/earthengine/
 # geçici çıktılar
-outputs/grid/*/grid_arrays.npz
 *.log
 
 # osmnx önbelleği ve geçici büyük dosyalar
 cache/
 outputs/*.tif
-outputs/grid/*/grid_arrays.npz

@@ -58,8 +58,13 @@ def build_rows(clean: pd.DataFrame, fb: FeatureBuilder, source: str, id_prefix: 
 
 
 def load_table(s=None) -> pd.DataFrame | None:
+    """Önce data/derived/model_table.csv; yoksa (ör. barındırılan sitede derived/ gitignore'da olduğu için)
+    kamuya açık data/public/regression_dataset.csv kullanılır (aynı sütunlar, URL/İlan No yok)."""
     s = s or settings()
-    return pd.read_csv(s.table_path) if s.table_path.exists() else None
+    for p in (s.table_path, s.public_dir / "regression_dataset.csv"):
+        if p.exists():
+            return pd.read_csv(p)
+    return None
 
 
 def save_table(df: pd.DataFrame, s=None):
